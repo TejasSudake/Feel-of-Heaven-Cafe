@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feel of Heavan Cafe</title>
+  <style>
+    * {margin:0;padding:0;box-sizing:border-box;}
+    body {
+      font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background:#fff5e6 url("https://thumbs.dreamstime.com/b/cozy-autumn-cafe-outdoor-seating-adorned-fall-foliage-string-lights-328198545.jpg") no-repeat center/cover fixed;
+      color:#5a2a27;
+    }
+    .menu-container {
+      max-width:1100px;margin:20px auto;padding:20px;
+      background:rgba(255,255,255,0.9);
+      border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    }
+    header h1 {text-align:center;font-size:3rem;color:#fff;text-shadow:2px 2px 8px #000;}
+    header h1 span {color:#ffd700;}
+    .subtitle {text-align:center;margin:10px auto 20px;font-size:20px;background:#c02942;color:#fff;
+      display:inline-block;padding:5px 20px;border-radius:20px;}
+    .marquee {background:#c02942;color:#fff;padding:8px 0;margin:20px 0;border-radius:10px;font-weight:bold;}
+    .menu-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+    .menu-section {background:#5a2a27;border-radius:12px;padding:15px;color:white;box-shadow:0 4px 12px rgba(0,0,0,0.2);}
+    .menu-section h2 {font-size:1.5rem;cursor:pointer;margin-bottom:10px;background:#ffd700;color:#5a2a27;
+      padding:8px 12px;border-radius:8px;text-align:center;}
+    .menu-section ul {max-height:0;overflow:hidden;transition:max-height 0.5s ease-out;list-style:none;}
+    .menu-section.active ul {max-height:800px;transition:max-height 0.5s ease-in;}
+    .menu-section li {display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #ddd;}
+    .menu-section li span {font-weight:bold;margin-left:5px;}
+    .add-btn {background:#25D366;color:white;border:none;padding:5px 10px;border-radius:6px;cursor:pointer;transition:0.3s;}
+    .add-btn:hover {background:#128C7E;}
+    .cart {background:#fff;border-radius:12px;padding:15px;margin-top:30px;box-shadow:0 4px 12px rgba(0,0,0,0.2);}
+    .cart h3 {text-align:center;margin-bottom:10px;color:#c02942;}
+    .cart ul {list-style:none;max-height:200px;overflow-y:auto;margin-bottom:10px;}
+    .cart li {display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed #ddd;}
+    .qty-box {display:flex;align-items:center;gap:5px;}
+    .qty-btn {background:#ffd700;color:#5a2a27;border:none;padding:2px 8px;border-radius:4px;cursor:pointer;font-size:14px;}
+    .qty-btn:hover {background:#c02942;color:#fff;}
+    .order-btn {display:block;width:100%;background:#25D366;color:white;padding:10px;border:none;border-radius:6px;
+      cursor:pointer;font-size:16px;transition:0.3s;}
+    .order-btn:hover {background:#128C7E;}
+    .celebration {text-align:center;background:#ffd700;padding:12px;margin:30px 0 10px;font-weight:bold;
+      color:#b22222;border:2px dashed #b22222;border-radius:8px;}
+    footer {text-align:center;font-size:0.9rem;margin-top:20px;color:black;}
+  </style>
+</head>
+<body>
+  <div class="menu-container">
+    <header>
+      <marquee><h1>Welcome to Feel of <span>Heavan Cafe</span> ☕🍕🍔</h1></marquee>
+      <div class="subtitle">We take all party orders 🎉</div>
+    </header>
+
+    <marquee class="marquee">
+      Pizza 🍕 | Burger 🍔 | Fries 🍟 | Snacks 🌮 | Momos 🥟 | Coffee ☕ | Breakfast 🍳 | Dessert 🍰 | Mocktails 🍹
+    </marquee>
+
+    <div class="menu-grid">
+      <!-- PIZZA -->
+      <div class="menu-section">
+        <h2>Pizza 🍕</h2>
+        <ul>
+          <li>Regular Pizza <span>99/-</span> <button class="add-btn" data-item="Regular Pizza" data-price="99">Add</button></li>
+          <li>Veg Cheese Loaded Pizza <span>119/-</span> <button class="add-btn" data-item="Veg Cheese Loaded Pizza" data-price="119">Add</button></li>
+          <li>Corn Cheese Pizza <span>119/-</span> <button class="add-btn" data-item="Corn Cheese Pizza" data-price="119">Add</button></li>
+          <li>Veg Paneer Pizza <span>129/-</span> <button class="add-btn" data-item="Veg Paneer Pizza" data-price="129">Add</button></li>
+          <li>Hevan Sp. Pizza <span>159/-</span> <button class="add-btn" data-item="Hevan Sp. Pizza" data-price="159">Add</button></li>
+        </ul>
+      </div>
+
+      <!-- BURGER -->
+      <div class="menu-section">
+        <h2>Burger 🍔</h2>
+        <ul>
+          <li>Veg Burger <span>89/-</span> <button class="add-btn" data-item="Veg Burger" data-price="89">Add</button></li>
+          <li>Veg Cheese Burger <span>109/-</span> <button class="add-btn" data-item="Veg Cheese Burger" data-price="109">Add</button></li>
+          <li>Aloo Tikki Burger <span>119/-</span> <button class="add-btn" data-item="Aloo Tikki Burger" data-price="119">Add</button></li>
+          <li>Paneer Burger <span>129/-</span> <button class="add-btn" data-item="Paneer Burger" data-price="129">Add</button></li>
+        </ul>
+      </div>
+
+      <!-- FRIES -->
+      <div class="menu-section">
+        <h2>Fries 🍟</h2>
+        <ul>
+          <li>Salted Fries <span>69/-</span> <button class="add-btn" data-item="Salted Fries" data-price="69">Add</button></li>
+          <li>Perry Perry Fries <span>89/-</span> <button class="add-btn" data-item="Perry Perry Fries" data-price="89">Add</button></li>
+        </ul>
+      </div>
+
+      <!-- SNACKS -->
+      <div class="menu-section">
+        <h2>Snacks 🌮</h2>
+        <ul>
+          <li>Nachos <span>69/-</span> <button class="add-btn" data-item="Nachos" data-price="69">Add</button></li>
+          <li>Potato Shots <span>59/-</span> <button class="add-btn" data-item="Potato Shots" data-price="59">Add</button></li>
+          <li>Nuggets <span>119/-</span> <button class="add-btn" data-item="Nuggets" data-price="119">Add</button></li>
+        </ul>
+      </div>
+
+      <!-- MOMOS -->
+      <div class="menu-section">
+        <h2>Momos 🥟</h2>
+        <ul>
+          <li>Mix Veg Momos <span>119/-</span> <button class="add-btn" data-item="Mix Veg Momos" data-price="119">Add</button></li>
+          <li>Corn Cheese Momos <span>129/-</span> <button class="add-btn" data-item="Corn Cheese Momos" data-price="129">Add</button></li>
+          <li>Paneer Momos <span>139/-</span> <button class="add-btn" data-item="Paneer Momos" data-price="139">Add</button></li>
+        </ul>
+      </div>
+
+      <!-- COFFEE -->
+      <div class="menu-section">
+        <h2>Coffee ☕</h2>
+        <ul>
+          <li>Continental Hot Coffee <span>35/-</span> <button class="add-btn" data-item="Continental Hot Coffee" data-price="35">Add</button></li>
+          <li>Cold Coffee <span>55/-</span> <button class="add-btn" data-item="Cold Coffee" data-price="55">Add</button></li>
+          <li>Cold Coffee With Ice Cream <span>75/-</span> <button class="add-btn" data-item="Cold Coffee With Ice Cream" data-price="75">Add</button></li>
+        </ul>
+      </div>
+
+      <!-- BREAKFAST -->
+      <div class="menu-section">
+        <h2>Breakfast 🍳</h2>
+        <ul>
+          <li>Misal <span>79/-</span> <button class="add-btn" data-item="Misal" data-price="79">Add</button></li>
+          <li>Cheese Misal <span>99/-</span> <button class="add-btn" data-item="Cheese Misal" data-price="99">Add</button></li>
+          <li>Maggi <span>49/-</span> <button class="add-btn" data-item="Maggi" data-price="49">Add</button></li>
+          <li>Cheese Maggi <span>69/-</span> <button class="add-btn" data-item="Cheese Maggi" data-price="69">Add</button></li>
+        </ul>
+      </div>
+
+      <!-- DESSERT -->
+      <div class="menu-section">
+        <h2>Dessert 🍰</h2>
+        <ul>
+          <li>Desert Bowl Cake <span>199/-</span> <button class="add-btn" data-item="Desert Bowl Cake" data-price="199">Add</button></li>
+          <li>Kit-Kat Bowl <span>220/-</span> <button class="add-btn" data-item="Kit-Kat Bowl" data-price="220">Add</button></li>
+        </ul>
+      </div>
+
+      <!-- MOCKTAILS -->
+      <div class="menu-section">
+        <h2>Mocktails 🍹</h2>
+        <ul>
+          <li>Blue Lagoon <span>69/-</span> <button class="add-btn" data-item="Blue Lagoon" data-price="69">Add</button></li>
+          <li>Mint Mojito <span>69/-</span> <button class="add-btn" data-item="Mint Mojito" data-price="69">Add</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Cart -->
+    <div class="cart">
+      <h3>🛒 Your Cart</h3>
+      <ul id="cart-items"></ul>
+      <p><strong>Total: ₹<span id="total">0</span></strong></p>
+      <button class="order-btn" id="orderBtn">Place Order on WhatsApp</button>
+    </div>
+
+    <div class="celebration">🎉 Celebration Charges: 299/- 🎉</div>
+    <footer>&copy; 2025 Feel of Heavan Cafe | Designed with TR Creation (+91-7264094314)❤️</footer>
+  </div>
+
+  <script>
+    // Slide toggle
+    document.querySelectorAll(".menu-section h2").forEach(header => {
+      header.addEventListener("click", () => {
+        header.parentElement.classList.toggle("active");
+      });
+    });
+
+    let cart = {};
+    const cartItems = document.getElementById("cart-items");
+    const totalDisplay = document.getElementById("total");
+
+    // Add button functionality
+    document.querySelectorAll(".add-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.dataset.item;
+        const price = parseInt(btn.dataset.price);
+        if(!cart[item]) cart[item] = {qty:1, price:price};
+        else cart[item].qty++;
+        updateCart();
+      });
+    });
+
+    function updateCart(){
+      cartItems.innerHTML="";
+      let total=0;
+      for(let item in cart){
+        const cost = cart[item].price * cart[item].qty;
+        total+=cost;
+        const li=document.createElement("li");
+        li.innerHTML=`${item} = ₹${cost} 
+          <span class="qty-box">
+            <button class="qty-btn minus" data-item="${item}">-</button>
+            ${cart[item].qty}
+            <button class="qty-btn plus" data-item="${item}">+</button>
+          </span>`;
+        cartItems.appendChild(li);
+      }
+      totalDisplay.textContent=total;
+
+      // Plus/minus in cart
+      document.querySelectorAll(".qty-btn").forEach(btn=>{
+        btn.addEventListener("click", e=>{
+          const item = btn.dataset.item;
+          if(btn.classList.contains("plus")) cart[item].qty++;
+          else if(btn.classList.contains("minus")){
+            cart[item].qty--;
+            if(cart[item].qty<=0) delete cart[item];
+          }
+          updateCart();
+        });
+      });
+    }
+
+    // WhatsApp Order
+    document.getElementById("orderBtn").addEventListener("click",()=>{
+      const items=Object.keys(cart);
+      if(items.length===0){alert("Your cart is empty!"); return;}
+      let text="Hello, I want to place the following order:%0A";
+       // Default table number prompt
+      items.forEach(i=>{
+        text+=`${i} x${cart[i].qty} = ₹${cart[i].price*cart[i].qty}%0A`;
+      });
+      text+=`%0ATotal: ₹${totalDisplay.textContent}`;
+      text+="%0A%0APlease Enter Your Table Number:";
+      const whatsappUrl=`https://wa.me/917264094314?text=${text}`;
+      window.open(whatsappUrl,"_blank");
+    });
+  </script>
+</body>
+</html>
